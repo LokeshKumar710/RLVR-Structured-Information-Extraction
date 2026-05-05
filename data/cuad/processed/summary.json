@@ -1,0 +1,109 @@
+{
+  "categories": [
+    "Document Name",
+    "Parties",
+    "Agreement Date",
+    "Effective Date",
+    "Expiration Date",
+    "Renewal Term",
+    "Notice Period To Terminate Renewal",
+    "Governing Law",
+    "Anti-Assignment",
+    "Termination For Convenience"
+  ],
+  "n_categories": 10,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "Document Name": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Document Name'. Empty list if not present."
+      },
+      "Parties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Parties'. Empty list if not present."
+      },
+      "Agreement Date": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Agreement Date'. Empty list if not present."
+      },
+      "Effective Date": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Effective Date'. Empty list if not present."
+      },
+      "Expiration Date": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Expiration Date'. Empty list if not present."
+      },
+      "Renewal Term": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Renewal Term'. Empty list if not present."
+      },
+      "Notice Period To Terminate Renewal": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Notice Period To Terminate Renewal'. Empty list if not present."
+      },
+      "Governing Law": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Governing Law'. Empty list if not present."
+      },
+      "Anti-Assignment": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Anti-Assignment'. Empty list if not present."
+      },
+      "Termination For Convenience": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Verbatim spans from the contract relevant to 'Termination For Convenience'. Empty list if not present."
+      }
+    },
+    "required": [
+      "Document Name",
+      "Parties",
+      "Agreement Date",
+      "Effective Date",
+      "Expiration Date",
+      "Renewal Term",
+      "Notice Period To Terminate Renewal",
+      "Governing Law",
+      "Anti-Assignment",
+      "Termination For Convenience"
+    ]
+  },
+  "train_size": 177,
+  "test_size": 61,
+  "context_length_stats": {
+    "min": 1081,
+    "max": 29797,
+    "mean": 14946.994350282486
+  }
+}

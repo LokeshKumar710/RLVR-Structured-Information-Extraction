@@ -1,0 +1,19 @@
+{
+  "checkpoint": "/home/azureuser/rlvr/full_run/grpo/checkpoints/final",
+  "n_test_examples": 61,
+  "mean_composite": 0.5405,
+  "mean_f1": 0.4826,
+  "mean_coverage": 0.5637,
+  "format_pass_rate": 0.9836,
+  "json_parse_rate": 0.9672,
+  "schema_valid_rate": 0.918,
+  "min_reward": 0.0,
+  "max_reward": 0.9604,
+  "baselines": {
+    "sft": 0.2985,
+    "smoke_grpo": 0.5289,
+    "full_grpo_best_val": 0.6016
+  },
+  "vs_sft_pct": 81.1,
+  "total_seconds": 1422.9
+}

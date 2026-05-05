@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "input_tokens": 289,
+  "output_tokens": 78,
+  "generation_seconds": 2.83,
+  "tokens_per_second": 27.5,
+  "peak_memory_gb": 6.33,
+  "json_valid": true,
+  "parsed_output": {
+    "effective_date": "2024-06-15",
+    "provider_name": "BirchTree Capital LLC",
+    "client_name": "Globex Industries Inc.",
+    "term_length": "2 years",
+    "termination_notice_days": 30,
+    "governing_law": "State of New York"
+  },
+  "raw_output": "{\n  \"effective_date\": \"2024-06-15\",\n  \"provider_name\": \"BirchTree Capital LLC\",\n  \"client_name\": \"Globex Industries Inc.\",\n  \"term_length\": \"2 years\",\n  \"termination_notice_days\": 30,\n  \"governing_law\": \"State of New York\"\n}"
+}

@@ -1,0 +1,35 @@
+{
+  "example_id": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement4",
+  "completion": "<think>\nI will carefully examine the given contract to find relevant clauses for each field in the provided JSON schema. I'll look for explicit mentions of the fields or sections that contain the required information.\n\n1. Document Name: This should be the title of the document.\n2. Parties: This should list the names of the contracting parties.\n3. Agreement Date: This should mention when the agreement was signed.\n4. Effective Date: This should specify when the agreement becomes effective.\n5. Expiration Date: This should indicate when the agreement expires.\n6. Renewal Term: This should state how long the agreement can be renewed.\n7. Notice Period To Terminate Renewal: This should mention how much notice is required before terminating a renewal.\n8. Governing Law: This should specify which law governs the interpretation of the agreement.\n9. Anti-Assignment: This should mention if there are any restrictions on assigning the agreement.\n10. Termination For Convenience: This should describe the circumstances under which the agreement can be terminated by either party.\n\nNow, let me find the relevant clauses:\n\n1. Document Name: The title of the document is \"Product License Schedule FORM\".\n2. Parties: The contracting parties are \"Bank of America, N.A.\" and \"Cardlytix, Inc.\"\n3. Agreement Date: There is no specific agreement date mentioned in the contract.\n4. Effective Date: The effective date is \"TBD\" (To Be Determined).\n5. Expiration Date: There is no specific expiration date mentioned in the contract.\n6. Renewal Term: There is no specific renewal term mentioned in the contract.\n7. Notice Period To Terminate Renewal: There is no specific notice period mentioned for terminating renewals.\n8. Governing Law: The governing law is \"TBD\" (To Be Determined).\n9. Anti-Assignment: There is no specific anti-assignment clause mentioned in the contract.\n10. Termination For Convenience: There is no specific clause describing termination for convenience.\n\nBased on the contract text, I will fill in the JSON with the extracted information.\n\n</think>\n\n<answer>\n{\n  \"Document Name\": [\n    \"Product License Schedule FORM\"\n  ],\n  \"Parties\": [\n    \"Bank of America, N.A.\",\n    \"Cardlytix, Inc.\"\n  ],\n  \"Agreement Date\": [],\n  \"Effective Date\": [\n    \"TBD\"\n  ],\n  \"Expiration Date\": [],\n  \"Renewal Term\": [],\n  \"Notice Period To Terminate Renewal\": [],\n  \"Governing Law\": [\n    \"TBD\"\n  ],\n  \"Anti-Assignment\": [],\n  \"Termination For Convenience\": []\n}\n</answer>",
+  "reward_components": {
+    "total": 0.44,
+    "schema": 1.0,
+    "f1": 0.3,
+    "has_tags": 1.0,
+    "json_parses": 1.0,
+    "schema_valid": 1.0,
+    "parse_error": ""
+  },
+  "gold": {
+    "Document Name": [
+      "Software License, Customization and Maintenance Agreement"
+    ],
+    "Parties": [
+      "Supplier"
+    ],
+    "Agreement Date": [],
+    "Effective Date": [],
+    "Expiration Date": [
+      "The first paid (Initial) Maintenance Term shall commence upon expiration of the Warranty Period and shall continue for twelve (12) months thereafter."
+    ],
+    "Renewal Term": [
+      "Thereafter, the Maintenance Term shall automatically renew for successive period, 12 months, on the terms and conditions of this Agreement unless Bank of America terminates Maintenance Services pursuant to this Agreement."
+    ],
+    "Notice Period To Terminate Renewal": [],
+    "Governing Law": [],
+    "Anti-Assignment": [],
+    "Termination For Convenience": [
+      "Bank of America may terminate Maintenance Services for convenience at any time in accordance with the Section entitled \"Termination\" of the Agreement."
+    ]
+  }
+}

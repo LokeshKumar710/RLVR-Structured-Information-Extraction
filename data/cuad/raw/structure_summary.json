@@ -1,0 +1,33 @@
+{
+  "splits": {
+    "train": 22450,
+    "test": 4182
+  },
+  "fields": [
+    "id",
+    "title",
+    "context",
+    "question",
+    "answers"
+  ],
+  "first_example_preview": {
+    "id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT__Document Name_0",
+    "title": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+    "context": "EXHIBIT 10.6\n\n                              DISTRIBUTOR AGREEMENT\n\n         THIS  DISTRIBUTOR  AGREEMENT (the  \"Agreement\")  is made by and between Electric City Corp.,  a Delaware  corporation  (\"Company\")  and Electric City of Illinois LLC (\"Distributor\") this 7th day of September, 1999.\n\n        ",
+    "question": "Highlight the parts (if any) of this contract related to \"Document Name\" that should be reviewed by a lawyer. Details: The name of the contract",
+    "answers": "{'text': ['DISTRIBUTOR AGREEMENT'], 'answer_start': [44]}"
+  },
+  "n_unique_categories": 41,
+  "categories_preview": [
+    "Affiliate License-Licensee",
+    "Affiliate License-Licensor",
+    "Agreement Date",
+    "Anti-Assignment",
+    "Audit Rights",
+    "Cap On Liability",
+    "Change Of Control",
+    "Competitive Restriction Exception",
+    "Document Name",
+    "Effective Date"
+  ]
+}

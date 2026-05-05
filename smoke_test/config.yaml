@@ -1,0 +1,275 @@
+# Smoke test configuration
+# Generated at the end of Step 1: Environment Setup
+
+step_1_environment:
+  python_version: "3.10"
+  cuda_version: "12.1"
+  gpu: "A100 80GB"
+  
+  pinned_versions:
+    torch: "2.4.0"
+    transformers: "4.45.2"
+    trl: "0.11.4"
+    peft: "0.13.0"
+    bitsandbytes: "0.43.3"
+    accelerate: "0.34.2"
+    datasets: "3.0.1"
+    
+  project_root: "~/grpo-verify"
+  status: "environment_ready"
+  
+  smoke_test_results:
+    gpt2_load: "passed"
+    gpt2_generation: "passed"
+    gpu_memory_baseline_gb: 0.28
+
+# To be filled in by subsequent steps
+step_2_model: {}
+step_3_data: {}
+step_4_sft: {}
+step_5_verifier: {}
+step_6_grpo: {}
+step_7_evaluation: {}
+step_8_website: {}
+
+step_2_model:
+  base_model: "Qwen/Qwen2.5-3B-Instruct"
+  parameters_billions: 3.09
+  dtype: "bfloat16"
+  load_memory_gb: 6.29
+  inference_speed_tps: 27.5
+  zero_shot_extraction: "passed"
+  zero_shot_json_valid: true
+  zero_shot_field_count: 6
+  baseline_artifact: "smoke_test/qwen_baseline.json"
+  
+  # First observed failure mode: extraction is semantically correct
+  # but won't match strict equality. Justifies our partial-credit reward.
+  observed_failure_mode: "exact_match_failure_on_paraphrased_governing_law"
+
+step_3_data:
+  source: "theatticusproject/cuad-qa (HuggingFace)"
+  total_train_contracts: 408
+  total_test_contracts: 102
+  
+  categories_used: 10
+  category_names:
+    - "Document Name"
+    - "Parties"
+    - "Agreement Date"
+    - "Effective Date"
+    - "Expiration Date"
+    - "Renewal Term"
+    - "Notice Period To Terminate Renewal"
+    - "Governing Law"
+    - "Anti-Assignment"
+    - "Termination For Convenience"
+  
+  filtered_pool:
+    train: 177
+    test: 61
+  
+  smoke_split:
+    train: 15
+    val: 3
+    test: 2
+  
+  observed_data_properties:
+    - "variable_span_lengths"            # justifies type-aware F1
+    - "duplicate_spans_across_fields"    # real CUAD pattern
+    - "empty_field_examples_present"     # justifies anti-empty gate
+    - "labeler_noise_observed"           # paragraph for paper
+  
+  artifacts:
+    - "data/cuad/processed/smoke_train.jsonl"
+    - "data/cuad/processed/smoke_val.jsonl"
+    - "data/cuad/processed/smoke_test.jsonl"
+    - "data/cuad/processed/summary.json"
+
+step_4_sft_traces:
+  generator_model: "anthropic/claude-sonnet-4"
+  via: "OpenRouter"
+  n_traces: 5
+  source_examples: "smoke_train.jsonl[:5]"
+  
+  costs_and_tokens:
+    total_input_tokens: 12399
+    total_output_tokens: 4000
+    estimated_cost_usd: 0.097
+  
+  artifacts:
+    - "smoke_test/sft_traces/trace_00.json"
+    - "smoke_test/sft_traces/trace_01.json"
+    - "smoke_test/sft_traces/trace_02.json"
+    - "smoke_test/sft_traces/trace_03.json"
+    - "smoke_test/sft_traces/trace_04.json"
+    - "smoke_test/sft_traces/sft_dataset.jsonl"
+  
+  trace_format: "<think>...</think><answer>...</answer>"
+  validation: "all 5 traces have valid tags and parseable answer JSON"
+
+# Bug fix during step 4
+step_4_fix:
+  issue: "openai 1.51.2 incompatible with httpx>=0.28"
+  fix: "pinned httpx<0.28 in requirements.txt"
+
+step_4_sft_traces:
+  generator_model: "anthropic/claude-sonnet-4"
+  via: "OpenRouter"
+  n_traces: 5
+  source_examples: "smoke_train.jsonl[:5]"
+  
+  costs_and_tokens:
+    total_input_tokens: 12399
+    total_output_tokens: 4000
+    estimated_cost_usd: 0.097
+  
+  trace_quality:
+    all_valid_json: true
+    all_have_10_keys: true
+    populated_field_distribution: [9, 7, 7, 6, 4]
+    output_token_range: [690, 1085]
+    truncated_count: 0
+  
+  artifacts:
+    - "smoke_test/sft_traces/trace_00.json"
+    - "smoke_test/sft_traces/trace_01.json"
+    - "smoke_test/sft_traces/trace_02.json"
+    - "smoke_test/sft_traces/trace_03.json"
+    - "smoke_test/sft_traces/trace_04.json"
+    - "smoke_test/sft_traces/sft_dataset.jsonl"
+  
+  trace_format: "<think>...</think><answer>...</answer>"
+  
+  observed_behaviors:
+    - "explicit_empty_field_reasoning"        # critical for anti-empty training
+    - "section_level_evidence_citation"        # supports hallucination grounding
+    - "honest_acknowledgment_of_label_noise"   # trace 0 observed gold-vs-source mismatch
+
+# Bug fix during step 4
+step_4_fix:
+  issue: "openai 1.51.2 incompatible with httpx>=0.28"
+  fix: "pinned httpx<0.28 in requirements.txt"
+
+step_5_verifier:
+  components:
+    schema_reward:
+      weight: 0.20
+      type: "graded_ladder"
+      tiers: ["has_tags", "json_parses", "schema_valid", "required_present"]
+    field_f1_reward:
+      weight: 0.80
+      type: "macro_f1_with_token_partial_credit"
+      matcher: "list_match (set-style F1 over span elements)"
+  
+  formula: "R_total = 0.20 * R_schema + 0.80 * R_F1"
+  
+  components_omitted_for_smoke_test:
+    - "hallucination_penalty"
+    - "anti_empty_gate"
+    - "anti_skeleton_gate"
+    - "format_gating"
+    - "completeness_reward"
+    - "coverage_reward"
+    - "calibration_reward"
+  
+  sentinel_tests: 10
+  sentinel_pass_rate: "10/10"
+  
+  artifacts:
+    - "verifier/parser.py"
+    - "verifier/rewards.py"
+    - "verifier/composite.py"
+    - "verifier/__init__.py"
+    - "verifier/README.md"
+    - "tests/test_verifier.py"
+
+step_6_sft_resolved:
+  status: "completed_after_three_iterations"
+  
+  iterations:
+    iter1_naive:
+      epochs: 10
+      result: "no tags learned (markdown output)"
+    iter2_prompt_masking_buggy:
+      epochs: 20
+      result: "tokenizer alignment bug — 100% of tokens masked, no gradient"
+    iter3_correct_masking_with_prompt_consistency:
+      epochs: 30
+      result: "TAGS LEARNED ✓"
+      key_fix: "consistent system prompt between training and inference"
+  
+  final_results:
+    has_tags: true
+    json_parses: true
+    schema_valid: true
+    schema_reward: 1.000
+    f1_reward: 0.300
+    total_reward: 0.440
+  
+  observations_for_paper:
+    - "small_models_sensitive_to_system_prompt_distribution"
+    - "shared_prompt_module_required_for_sft_grpo_inference_alignment"
+    - "tokenizer_alignment_assertion_caught_bug_in_30_seconds"
+  
+  artifacts:
+    - "smoke_test/sft/checkpoint/final/"
+    - "smoke_test/sft/post_sft_eval.json"
+    - "verifier/prompts.py"
+
+step_7_grpo:
+  status: "smoke_test_complete"
+  
+  setup:
+    starting_checkpoint: "smoke_test/sft/checkpoint/final"
+    n_grpo_steps: 20
+    num_generations_per_prompt: 4
+    learning_rate: 5e-6
+    kl_beta: 0.04
+    train_examples: 15
+    sampling_temperature: 1.0
+    max_completion_length: 1024
+  
+  results:
+    train_runtime_seconds: 261
+    seconds_per_step: 13.07
+    
+    reward_measurements: [0.275, 0.305, 0.378, 0.227, 0.229]
+    reward_min: 0.227
+    reward_max: 0.378
+    reward_mean: 0.283
+    
+    kl_max: 0.390
+    kl_final: 0.064
+    kl_status: "healthy"
+    
+    n_negative_loss_steps: 10  # of 20
+    completion_mean_length: 667
+    
+    crashed: false
+    oom: false
+  
+  observations:
+    - "20-step run is statistically too short to show monotonic reward improvement"
+    - "reward variance (std 0.2-0.4) confirms verifier produces meaningful signal"
+    - "KL recovered from peak 0.39 to 0.06 by end — model found stable region"
+    - "10/20 steps had negative loss = policy genuinely updating"
+    - "1 of 4 completions hit max_completion_length=1024 at peak step (consider increasing for full run)"
+  
+  smoke_test_pass_criteria:
+    crash_free: "✓"
+    reward_function_called: "✓"
+    reward_has_variance: "✓"
+    kl_bounded: "✓"
+    policy_updates_happen: "✓ (10 negative-loss steps)"
+    overall_status: "PASSED"
+  
+  artifacts:
+    - "smoke_test/grpo/checkpoint/final/"
+    - "smoke_test/grpo/logs/train_metrics.jsonl"
+    - "smoke_test/grpo/plots/reward_curve.png"
+    - "smoke_test/grpo/plots/kl_curve.png"
+    - "smoke_test/grpo/plots/dashboard.png"
+    - "smoke_test/grpo/full_run_log.txt"
+    - "smoke_test/grpo/post_grpo_eval.json"
+    - "smoke_test/grpo/summary.json"

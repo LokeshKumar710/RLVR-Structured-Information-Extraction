@@ -1,0 +1,11 @@
+{
+  "n_log_entries": 21,
+  "reward_first": 0.2749999761581421,
+  "reward_last": 0.2294444441795349,
+  "reward_mean": 0.28302884101867676,
+  "kl_first": 0.09372898936271667,
+  "kl_last": 0.0638432726264,
+  "kl_max": 0.3900282680988312,
+  "n_negative_loss_steps": 10,
+  "completion_length_mean": 667.0
+}
